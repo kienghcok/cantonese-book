@@ -21,15 +21,7 @@ window.TEXTBOOK_DATA = {
       pinyinTitle: "Gai3 xiu6",
 
       // 【封面插圖預留】填入圖片路徑如 "images/lesson-01.png"，留空則顯示插圖預留框
-      coverImage: "",
-
-      // 扉頁引句（點擊封面氣泡即可播放）
-      leadSentence: {
-        cantonese: "（待填：扉頁粵語引句）",
-        pinyin: "（待填：引句拼音）",
-        mandarin: "（待填：普通話釋義）",
-        audio: "" // 例如: "audio/01/lead.mp3"
-      },
+      coverImage: "images/01.png",
 
       // 一、課文與普通話對譯（每條點擊播放對應音頻）
       dialogues: [
@@ -218,12 +210,10 @@ window.TEXTBOOK_DATA = {
             {
               cantonese: "呢位小姐。",
               mandarin: "這位小姐。",
-              audio: ""
             },
             {
               cantonese: "嗰三位先生。",
               mandarin: "這位先生。",
-              audio: ""
             }
           ]
         }

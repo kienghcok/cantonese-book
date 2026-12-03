@@ -274,14 +274,17 @@ body {
 }
 
 /* 扉頁引句對話氣泡 */
+/* 扉頁引句對話氣泡（纯展示，无点击播音） */
 .lead-bubble {
   background: var(--bg-paper);
   border: 2px solid var(--ink);
   border-radius: var(--radius-md);
   padding: 14px 16px;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
-  position: relative;
+}
+
+.lead-cantonese {
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .lead-bubble:hover {
@@ -590,7 +593,6 @@ body.hide-mandarin .mandarin-el {
   border-radius: 12px;
   padding: 10px 14px;
   margin-top: 8px;
-  cursor: pointer;
 }
 
 .compare-pair:hover {

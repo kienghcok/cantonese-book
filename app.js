@@ -171,10 +171,11 @@
   }
 
   // 渲染封面卡片（含預留課本插圖位置）
+// 渲染封面卡片（含預留課本插圖位置，扉頁引句為可選）
   function renderCover(lesson) {
     const paddedId = String(lesson.id).padStart(2, "0");
-    const lead = lesson.leadSentence || {};
-    const hasLead = lead.cantonese || lead.pinyin || lead.mandarin;
+    const lead = lesson.leadSentence;
+    const hasLead = Boolean(lead && (lead.cantonese || lead.pinyin || lead.mandarin));
 
     const illustrationHtml = lesson.coverImage
       ? `<div class="cover-illustration-box has-image">
@@ -188,18 +189,12 @@
          </div>`;
 
     const leadHtml = hasLead
-      ? `<div class="lead-bubble js-audio-trigger" data-audio="${esc(lead.audio || "")}">
-           <div class="lead-cantonese">
-             <span>🔊</span>
-             <span>${esc(lead.cantonese)}</span>
-           </div>
+      ? `<div class="lead-bubble">
+           ${lead.cantonese ? `<div class="lead-cantonese">${esc(lead.cantonese)}</div>` : ""}
            ${lead.pinyin ? `<div class="lead-pinyin pinyin-el">${esc(lead.pinyin)}</div>` : ""}
            ${lead.mandarin ? `<div class="lead-mandarin mandarin-el">${esc(lead.mandarin)}</div>` : ""}
          </div>`
-      : `<div class="lead-bubble js-audio-trigger" data-audio="">
-           <div class="lead-cantonese"><span>🔊</span><span>（預留本課扉頁引句）</span></div>
-           <div class="lead-pinyin pinyin-el">點擊即可播放引句音頻</div>
-         </div>`;
+      : "";
 
     return `
       <section class="cover-card">
@@ -318,7 +313,7 @@
             <p class="grammar-desc">${esc(g.explanation)}</p>
             ${(g.pairs || [])
               .map((p) => `
-                <div class="compare-pair js-audio-trigger" data-audio="${esc(p.audio || "")}">
+                <div class="compare-pair">
                   <div><span class="compare-tag tag-yue">粵</span><strong>${esc(p.cantonese)}</strong></div>
                   <div class="mandarin-el"><span class="compare-tag tag-pth">普</span>${esc(p.mandarin)}</div>
                 </div>
