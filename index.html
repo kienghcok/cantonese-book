@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>粵語（香港話）互動教程</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 手機端側邊欄遮罩 -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- 左側目錄側邊欄 -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">粵</div>
+        <div class="brand-text">
+          <h1 id="bookTitle">粵語互動教程</h1>
+          <p id="bookSubtitle">香港話聽說讀寫框架</p>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="關閉目錄">✕</button>
+      </div>
+
+      <nav id="lessonNav" class="lesson-nav">
+        <!-- 由 app.js 自動根據 data.js 渲染目錄 -->
+      </nav>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <div class="main-wrapper">
+      <!-- 頂部控制列 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="pill-btn mobile-only">☰ 目錄</button>
+          <span id="currentPartBadge" class="part-badge">上編</span>
+        </div>
+
+        <div class="topbar-controls">
+          <button id="togglePinyinBtn" class="pill-btn active" title="顯示或隱藏粵語拼音">
+            拼音：開
+          </button>
+          <button id="toggleMandarinBtn" class="pill-btn active" title="顯示或隱藏普通話對譯">
+            對譯：開
+          </button>
+          <button id="speedToggleBtn" class="pill-btn accent-btn" title="切換音頻播放速度">
+            語速 1.0x
+          </button>
+        </div>
+      </header>
+
+      <!-- 課文主體渲染區 -->
+      <main id="lessonContainer" class="lesson-container">
+        <!-- 由 app.js 動態渲染封面與各模組 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 輕量提示氣泡（用於提示音頻路徑或操作反饋） -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 先載入數據，再載入邏輯 -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
