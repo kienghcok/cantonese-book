@@ -7,59 +7,55 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 手機端側邊欄遮罩 -->
   <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
   <div class="app-shell">
-    <!-- 左側目錄側邊欄 -->
-    <aside id="sidebar" class="sidebar">
+    <aside id="sidebar" class="sidebar" aria-label="課程目錄">
       <div class="sidebar-header">
         <div class="brand-badge">粵</div>
         <div class="brand-text">
           <h1 id="bookTitle">粵語互動教程</h1>
-          <p id="bookSubtitle">香港話聽說讀寫框架</p>
+          <p id="bookSubtitle">香港話聽說讀寫</p>
         </div>
-        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="關閉目錄">✕</button>
+        <button id="closeSidebarBtn" type="button" class="icon-btn mobile-only" aria-label="關閉目錄">✕</button>
       </div>
-
-      <nav id="lessonNav" class="lesson-nav">
-        <!-- 由 app.js 自動根據 data.js 渲染目錄 -->
-      </nav>
+      <nav id="lessonNav" class="lesson-nav"></nav>
     </aside>
 
-    <!-- 右側主內容區 -->
     <div class="main-wrapper">
-      <!-- 頂部控制列 -->
       <header class="topbar">
         <div class="topbar-left">
-          <button id="menuToggleBtn" class="pill-btn mobile-only">☰ 目錄</button>
-          <span id="currentPartBadge" class="part-badge">上編</span>
+          <button id="menuToggleBtn" type="button" class="pill-btn mobile-only">☰ 目錄</button>
         </div>
-
         <div class="topbar-controls">
-          <button id="togglePinyinBtn" class="pill-btn active" title="顯示或隱藏粵語拼音">
-            拼音：開
-          </button>
-          <button id="toggleMandarinBtn" class="pill-btn active" title="顯示或隱藏普通話對譯">
-            對譯：開
-          </button>
-          <button id="speedToggleBtn" class="pill-btn accent-btn" title="切換音頻播放速度">
-            語速 1.0x
-          </button>
+          <button id="togglePinyinBtn" type="button" class="pill-btn active">拼音：開</button>
+          <button id="toggleMandarinBtn" type="button" class="pill-btn active">對譯：開</button>
+          <button id="speedToggleBtn" type="button" class="pill-btn accent-btn">語速 1.0x</button>
         </div>
       </header>
 
-      <!-- 課文主體渲染區 -->
-      <main id="lessonContainer" class="lesson-container">
-        <!-- 由 app.js 動態渲染封面與各模組 -->
-      </main>
+      <main id="lessonContainer" class="lesson-container"></main>
     </div>
   </div>
 
-  <!-- 輕量提示氣泡（用於提示音頻路徑或操作反饋） -->
+  <!-- 底部浮動迷你播放條 -->
+  <div id="miniPlayer" class="mini-player" aria-live="polite">
+    <div class="mini-player-inner">
+      <div class="wave-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="mini-player-info">
+        <div id="miniPlayerText" class="mini-player-text">正在播放音頻...</div>
+        <div class="mini-progress-track">
+          <div id="miniProgressFill" class="mini-progress-fill"></div>
+        </div>
+      </div>
+      <button id="miniStopBtn" type="button" class="pill-btn mini-stop-btn">■ 停止</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- 先載入數據，再載入邏輯 -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
