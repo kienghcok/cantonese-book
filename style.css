@@ -11,6 +11,7 @@
   --accent: #e88d4f;
   --accent-light: #fdf0e4;
   --danger: #e56b55;
+  --danger-light: #fdebe7;
 
   --border: 2.5px solid var(--ink);
   --shadow: 4px 4px 0 var(--ink);
@@ -35,13 +36,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button {
+button,
+input {
   font: inherit;
   color: inherit;
+}
+
+button {
   touch-action: manipulation;
 }
 
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 2.5px solid var(--primary);
   outline-offset: 2px;
 }
@@ -300,7 +306,6 @@ body.hide-mandarin .mandarin-el {
   font-weight: 700;
 }
 
-/* 可選的扉頁引句（純展示） */
 .lead-quote {
   margin-top: 12px;
   padding: 10px 14px;
@@ -364,13 +369,8 @@ body.hide-mandarin .mandarin-el {
   box-shadow: 0 0 0 var(--ink);
 }
 
-.tab-icon {
-  line-height: 1;
-}
-
-.tab-label {
-  line-height: 1.2;
-}
+.tab-icon { line-height: 1; }
+.tab-label { line-height: 1.2; }
 
 /* 內容區塊卡片 */
 .section-card {
@@ -415,6 +415,18 @@ body.hide-mandarin .mandarin-el {
   flex-shrink: 0;
 }
 
+.sub-heading {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 18px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent);
+}
+
+.sub-heading:first-child {
+  margin-top: 2px;
+}
+
 /* 互動卡片共用的輕邊框與播放高亮 */
 .interactive-tile {
   background: var(--bg-paper);
@@ -441,6 +453,16 @@ body.hide-mandarin .mandarin-el {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.scene-divider {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  padding: 6px 12px;
+  background: var(--primary-light);
+  border-radius: 10px;
+  margin-top: 6px;
 }
 
 .dialogue-row {
@@ -501,15 +523,12 @@ body.hide-mandarin .mandarin-el {
   word-break: break-word;
 }
 
-.comm-phrase {
-  font-size: 16px;
-}
-
 .text-pinyin {
   font-size: 13.5px;
   color: var(--primary);
   font-weight: 600;
   margin-top: 3px;
+  word-break: break-word;
 }
 
 .text-mandarin {
@@ -565,11 +584,6 @@ body.hide-mandarin .mandarin-el {
   font-weight: 900;
 }
 
-.phonetic-example {
-  font-size: 17px;
-  margin-top: 6px;
-}
-
 .vocab-play-mini {
   width: 28px;
   height: 28px;
@@ -582,7 +596,183 @@ body.hide-mandarin .mandarin-el {
   flex-shrink: 0;
 }
 
-/* ==================== 語法對比（純展示） ==================== */
+/* ==================== 語音講解（卡片網格取代傳統表格） ==================== */
+/* ==================== 語音講解（卡片網格 + 獨立音頻控制） ==================== */
+.sound-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sound-chip {
+  position: relative;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 10px 6px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sound-chip-play {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.85;
+}
+
+.sound-chip.is-playing .sound-chip-play {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.sound-chip-sym {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.sound-chip-char {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sound-chip-ipa {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.chart-footnote {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.phonetic-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.phonetic-ex-card {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.phonetic-ex-head {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--primary);
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  padding: 1px 8px;
+  margin-bottom: 8px;
+}
+
+.phonetic-ex-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phonetic-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 14.5px;
+}
+
+.phonetic-word-row.interactive-tile:hover:not(.is-playing) {
+  background: var(--accent-light);
+}
+
+.phonetic-word-text strong {
+  margin-right: 6px;
+}
+
+.phonetic-play-xs {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.is-playing .phonetic-play-xs {
+  background: var(--primary);
+  color: #fff;
+}
+
+.contrast-group {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.contrast-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.contrast-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.contrast-chip.interactive-tile:hover:not(.is-playing) {
+  background: var(--accent-light);
+}
+
+.contrast-play-icon {
+  font-size: 10px;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.contrast-chip.is-playing .contrast-play-icon {
+  color: var(--ink);
+}
+
+.drill-sentence {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+}
+
+/* ==================== 重點理解 & 語法講解（響應式定義卡取代傳統表格） ==================== */
 .grammar-block {
   padding: 16px;
   background: var(--bg-paper);
@@ -597,32 +787,66 @@ body.hide-mandarin .mandarin-el {
 
 .grammar-block h4 {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 900;
   margin-bottom: 6px;
 }
 
 .grammar-desc {
   font-size: 14px;
   color: var(--ink-muted);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   white-space: pre-line;
+}
+
+.grammar-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.grammar-bullets li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.grammar-bullets li::before {
+  content: "•";
+  color: var(--accent);
+  font-weight: 900;
+  position: absolute;
+  left: 2px;
+}
+
+.grammar-subblock {
+  margin-top: 12px;
+}
+
+.grammar-subtitle {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--ink);
 }
 
 .compare-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
   background: var(--bg-card);
   border: 1.5px solid var(--line-subtle);
   border-radius: 12px;
-  padding: 10px 14px;
-  margin-top: 8px;
+  padding: 10px 13px;
+  margin-top: 7px;
 }
 
 .compare-col {
   display: flex;
   align-items: baseline;
   gap: 6px;
+  font-size: 14.5px;
 }
 
 .compare-tag {
@@ -637,7 +861,69 @@ body.hide-mandarin .mandarin-el {
 .tag-yue { background: var(--primary-light); }
 .tag-pth { background: var(--accent-light); }
 
-/* ==================== 趣談、練習與短文朗讀 ==================== */
+/* 替代傳統表格的響應式定義卡片組 */
+.def-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.def-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.def-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.def-term {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.def-mandarin-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-light);
+  border: 1.5px solid var(--ink);
+}
+
+.def-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.def-example {
+  font-size: 13.5px;
+  padding-top: 6px;
+  margin-top: 4px;
+  border-top: 1.5px dashed var(--line-subtle);
+}
+
+.grammar-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+/* ==================== 趣談與傳意（純展示，無播音按鈕） ==================== */
 .culture-box {
   background: var(--accent-light);
   border: 2px solid var(--ink);
@@ -656,12 +942,185 @@ body.hide-mandarin .mandarin-el {
   font-size: 15px;
 }
 
+.comm-card {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+/* ==================== 互動練習（含填字與逐字填拼音） ==================== */
+.exercise-group {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 2px dashed var(--line-subtle);
+}
+
+.exercise-group:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.exercise-group-title {
+  font-size: 15.5px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.exercise-inst {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+/* 第一題：注音寫詞填字網格 */
+.fill-word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.fill-word-item {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fill-word-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.fill-input {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--bg-card);
+  border: 2px solid var(--line-subtle);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.fill-input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.fill-input.is-correct {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.fill-input.is-wrong {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
+.fill-feedback {
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 18px;
+}
+
+.fill-feedback.ok { color: var(--primary); }
+.fill-feedback.err { color: var(--danger); }
+
+/* 第二題：逐字填聲母／韻母／聲調 */
+.char-sentence-box {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.char-blank-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.char-blank-tile {
+  width: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 8px 4px 6px;
+}
+
+.char-blank-hanzi {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.char-input {
+  width: 42px;
+  padding: 3px 2px;
+  text-align: center;
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 8px;
+  background: var(--bg-paper);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.char-input:focus {
+  border-color: var(--ink);
+  background: #fff;
+  outline: none;
+}
+
+.char-input.is-correct {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--ink);
+}
+
+.char-input.is-wrong {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
+.char-ans-hint {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  display: none;
+}
+
+.char-ans-hint.show {
+  display: block;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 選擇題與翻卡題 */
 .quiz-item {
   background: var(--bg-paper);
   border: 1.5px solid var(--line-subtle);
   border-radius: var(--radius-md);
-  padding: 16px;
-  margin-bottom: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
 }
 
 .quiz-item:last-child {
@@ -671,10 +1130,6 @@ body.hide-mandarin .mandarin-el {
 .quiz-q {
   font-size: 15px;
   font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.quiz-audio-btn {
   margin-bottom: 10px;
 }
 
@@ -688,30 +1143,18 @@ body.hide-mandarin .mandarin-el {
   background: var(--bg-card);
   border: 2px solid var(--ink);
   border-radius: 12px;
-  padding: 8px 16px;
+  padding: 7px 14px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--ink);
-  transition: transform 0.1s ease, background 0.15s ease;
 }
 
-.quiz-opt-btn:hover {
-  background: var(--bg-soft);
-}
-
-.quiz-opt-btn.correct {
-  background: var(--primary);
-  color: #fff;
-}
-
-.quiz-opt-btn.wrong {
-  background: var(--danger);
-  color: #fff;
-}
+.quiz-opt-btn.correct { background: var(--primary); color: #fff; }
+.quiz-opt-btn.wrong { background: var(--danger); color: #fff; }
 
 .quiz-answer-box {
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 10px 14px;
   background: var(--primary-light);
   border: 1.5px dashed var(--ink);
@@ -724,6 +1167,76 @@ body.hide-mandarin .mandarin-el {
   display: block;
 }
 
+/* 說話練習對話示範 */
+.speaking-box {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.speaking-role {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  margin-right: 6px;
+  background: var(--primary-light);
+}
+
+.speaking-role.role-b {
+  background: var(--accent-light);
+}
+
+/* 粵字辨認 */
+.yue-char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.yue-char-card {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+}
+
+.yue-char-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.yue-char-big {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.yue-char-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yue-char-tag {
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* 短文朗讀 */
 .reading-para {
   padding: 16px 18px;
   margin-bottom: 12px;
@@ -869,7 +1382,6 @@ body.hide-mandarin .mandarin-el {
   opacity: 1;
 }
 
-/* 播放音頻時自動抬高氣泡，避免遮擋停止按鈕 */
 body.audio-active .toast {
   bottom: 84px;
 }
@@ -945,14 +1457,8 @@ body.audio-active .toast {
     box-shadow: 2px 2px 0 var(--ink);
   }
 
-  .tab-icon {
-    font-size: 16px;
-  }
-
-  .tab-label {
-    font-size: 11px;
-    white-space: nowrap;
-  }
+  .tab-icon { font-size: 16px; }
+  .tab-label { font-size: 11px; white-space: nowrap; }
 
   .section-card {
     padding: 15px 12px;
@@ -970,34 +1476,90 @@ body.audio-active .toast {
     margin-top: 1px;
   }
 
-  .text-cantonese {
-    font-size: 16.5px;
-  }
+  .text-cantonese { font-size: 16.5px; }
+  .text-pinyin { font-size: 12.5px; }
+  .text-mandarin { font-size: 13px; }
 
-  .text-pinyin {
-    font-size: 12.5px;
-  }
-
-  .text-mandarin {
-    font-size: 13px;
-  }
-
-  /* 手機端詞彙卡雙列排版，節省垂直空間 */
+  /* 詞彙卡雙列排版 */
   .vocab-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 9px;
   }
 
-  .vocab-card {
-    padding: 11px;
+  .vocab-card { padding: 11px; }
+  .vocab-word { font-size: 17px; }
+
+  /* 聲母／韻母音節方塊：手機每行排 4 格，絕不擠成單字一列 */
+  .sound-chart-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
 
-  .vocab-word {
-    font-size: 17px;
+  .sound-chip { padding: 7px 3px; }
+  .sound-chip-sym { font-size: 13.5px; }
+  .sound-chip-char { font-size: 15.5px; }
+  .sound-chip-ipa { font-size: 11px; }
+
+  .phonetic-examples-grid,
+  .def-card-grid,
+  .fill-word-grid,
+  .yue-char-grid {
+    grid-template-columns: 1fr;
   }
 
   .compare-pair {
     grid-template-columns: 1fr;
     gap: 6px;
   }
+
+  .char-blank-tile {
+    width: 48px;
+    padding: 6px 3px;
+  }
+
+  .char-blank-hanzi { font-size: 18px; }
+  .char-input { width: 38px; font-size: 12.5px; }
+}
+
+/* ==================== 下編：會話聆聽練習 ==================== */
+.listening-group {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.listening-group-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.listening-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.listening-line.interactive-tile:hover:not(.is-playing) {
+  background: var(--accent-light);
+}
+
+.listening-speaker {
+  display: inline-block;
+  font-weight: 900;
+  color: var(--primary);
+  margin-right: 4px;
 }
