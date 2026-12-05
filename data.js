@@ -182,26 +182,26 @@ window.TEXTBOOK_DATA = {
         topic: "聲母",
         fullAudio: "", // 可選：填入整節錄音如 "audio/1-4.mp3"
         chart: [
-          { symbol: "b", char: "（爸）", ipa: "[ba]", audio: "" },
-          { symbol: "p", char: "（扒）", ipa: "[pa]", audio: "" },
-          { symbol: "m", char: "媽", ipa: "[ma]", audio: "" },
-          { symbol: "f", char: "花", ipa: "[fa]", audio: "" },
-          { symbol: "d", char: "（打）", ipa: "[da]", audio: "" },
-          { symbol: "t", char: "他", ipa: "[ta]", audio: "" },
-          { symbol: "n", char: "（拿）", ipa: "[na]", audio: "" },
-          { symbol: "l", char: "啦", ipa: "[la]", audio: "" },
-          { symbol: "z (j)", char: "渣", ipa: "[za]", audio: "" },
-          { symbol: "c (q)", char: "叉", ipa: "[ca]", audio: "" },
-          { symbol: "s (x)", char: "沙", ipa: "[sa]", audio: "" },
-          { symbol: "y", char: "（也）", ipa: "[ya]", audio: "" },
-          { symbol: "g", char: "加", ipa: "[ga]", audio: "" },
-          { symbol: "k", char: "卡", ipa: "[ka]", audio: "" },
-          { symbol: "ng", char: "（牙）", ipa: "[nga]", audio: "" },
-          { symbol: "h", char: "哈", ipa: "[ha]", audio: "" },
-          { symbol: "gu", char: "瓜", ipa: "[gua]", audio: "" },
-          { symbol: "ku", char: "誇", ipa: "[kua]", audio: "" },
-          { symbol: "w", char: "蛙", ipa: "[wa]", audio: "" },
-          { symbol: "零聲母", char: "丫", ipa: "[a]", audio: "" }
+          { symbol: "b", char: "（爸）", ipa: "[ba]", audio: "audio/1-4.mp3|5|6.5" },
+          { symbol: "p", char: "（扒）", ipa: "[pa]", audio: "audio/1-4.mp3|6.5|8" },
+          { symbol: "m", char: "媽", ipa: "[ma]", audio: "audio/1-4.mp3|8|10" },
+          { symbol: "f", char: "花", ipa: "[fa]", audio: "audio/1-4.mp3|10|12" },
+          { symbol: "d", char: "（打）", ipa: "[da]", audio: "audio/1-4.mp3|12|14" },
+          { symbol: "t", char: "他", ipa: "[ta]", audio: "audio/1-4.mp3|14|16" },
+          { symbol: "n", char: "（拿）", ipa: "[na]", audio: "audio/1-4.mp3|16|18" },
+          { symbol: "l", char: "啦", ipa: "[la]", audio: "audio/1-4.mp3|18|20" },
+          { symbol: "z (j)", char: "渣", ipa: "[za]", audio: "audio/1-4.mp3|20|22" },
+          { symbol: "c (q)", char: "叉", ipa: "[ca]", audio: "audio/1-4.mp3|22|24" },
+          { symbol: "s (x)", char: "沙", ipa: "[sa]", audio: "audio/1-4.mp3|24|26" },
+          { symbol: "y", char: "（也）", ipa: "[ya]", audio: "audio/1-4.mp3|26|28" },
+          { symbol: "g", char: "加", ipa: "[ga]", audio: "audio/1-4.mp3|28|29" },
+          { symbol: "k", char: "卡", ipa: "[ka]", audio: "audio/1-4.mp3|29|31" },
+          { symbol: "ng", char: "（牙）", ipa: "[nga]", audio: "audio/1-4.mp3|31|33" },
+          { symbol: "h", char: "哈", ipa: "[ha]", audio: "audio/1-4.mp3|33|35" },
+          { symbol: "gu", char: "瓜", ipa: "[gua]", audio: "audio/1-4.mp3|35|37" },
+          { symbol: "ku", char: "誇", ipa: "[kua]", audio: "audio/1-4.mp3|37|39" },
+          { symbol: "w", char: "蛙", ipa: "[wa]", audio: "audio/1-4.mp3|39|41" },
+          { symbol: "零聲母", char: "丫", ipa: "[a]", audio: "audio/1-4.mp3|41|43" }
         ],
         chartFootnote: "* 例字外加「（ ）」的，聲調非第一聲。",
         note: "粵語的聲母有 19 個（連零聲母 20 個）。大部分發音與普通話大體相同，其中 ng 聲母普通話沒有（連讀「東歐」時，「歐」會有近似 ng 的音）。gu、ku 是圓唇化聲母，u 僅表示圓唇，屬聲母而非介音。j、q、x 是舌葉音，主要與 i、ü 或以 i、ü 開頭的韻母相拼，且 ü 上兩點省寫。",
@@ -209,43 +209,43 @@ window.TEXTBOOK_DATA = {
           {
             label: "(1) b",
             words: [
-              { word: "包庇", pinyin: "bao¹béi³", audio: "" },
-              { word: "保鏢", pinyin: "bou²biu¹", audio: "" }
+              { word: "包庇", pinyin: "bao¹béi³", audio: "audio/1-4.mp3|45|47.5" },
+              { word: "保鏢", pinyin: "bou²biu¹", audio: "audio/1-4.mp3|47.5|50" }
             ]
           },
           {
             label: "(2) p",
             words: [
-              { word: "琵琶", pinyin: "péi⁴pa⁴", audio: "" },
-              { word: "批評", pinyin: "pei¹ping⁴", audio: "" }
+              { word: "琵琶", pinyin: "péi⁴pa⁴", audio: "audio/1-4.mp3|50|52" },
+              { word: "批評", pinyin: "pei¹ping⁴", audio: "audio/1-4.mp3|52|54" }
             ]
           },
           {
             label: "(3) m",
             words: [
-              { word: "文武", pinyin: "men⁴mou⁵", audio: "" },
-              { word: "美滿", pinyin: "méi⁵mun⁵", audio: "" }
+              { word: "文武", pinyin: "men⁴mou⁵", audio: "audio/1-4.mp3|54|56" },
+              { word: "美滿", pinyin: "méi⁵mun⁵", audio: "audio/1-4.mp3|56|59" }
             ]
           },
           {
             label: "(4) f",
             words: [
-              { word: "分化", pinyin: "fen¹fa³", audio: "" },
-              { word: "豐富", pinyin: "fung¹fu³", audio: "" }
+              { word: "分化", pinyin: "fen¹fa³", audio: "audio/1-4.mp3|59|61" },
+              { word: "豐富", pinyin: "fung¹fu³", audio: "audio/1-4.mp3|61|63" }
             ]
           },
           {
             label: "(5) d",
             words: [
-              { word: "等待", pinyin: "deng²doi⁶", audio: "" },
-              { word: "打賭", pinyin: "da²dou²", audio: "" }
+              { word: "等待", pinyin: "deng²doi⁶", audio: "audio/1-4.mp3|63|66" },
+              { word: "打賭", pinyin: "da²dou²", audio: "audio/1-4.mp3|66|68" }
             ]
           },
           {
             label: "(6) t",
             words: [
-              { word: "太太", pinyin: "tai³tai²", audio: "" },
-              { word: "肚痛", pinyin: "tou⁵tung³", audio: "" }
+              { word: "太太", pinyin: "tai³tai²", audio: "audio/1-4.mp3|68|70" },
+              { word: "肚痛", pinyin: "tou⁵tung³", audio: "audio/1-4.mp3|70|72" }
             ]
           },
           {
@@ -575,61 +575,61 @@ window.TEXTBOOK_DATA = {
           cantonese: "早晨！",
           pinyin: "Zou²sen⁴!",
           mandarin: "早上好！",
-          audio: ""
+          audio: "audio/2-1.mp3|5.5|7"
         },
         {
           cantonese: "早晨！去邊（度）呀？",
           pinyin: "Zou²sen⁴! Hêu³ bin¹(dou⁶) a³?",
           mandarin: "早上好！上哪兒去？",
-          audio: ""
+          audio: "audio/2-1.mp3|7|10"
         },
         {
           cantonese: "你嚟呢度慣唔慣呀？",
           pinyin: "Néi⁵ lei⁴ ni¹dou⁶ guan³ m⁴ guan³ a³?",
           mandarin: "你到這裏來習慣嗎？",
-          audio: ""
+          audio: "audio/2-1.mp3|10|13"
         },
         {
           cantonese: "初時唔係幾慣，而家好好多。",
           pinyin: "Co¹xi⁴ m⁴ hei⁶ géi² guan³, yi⁴ga¹ hou² hou² do¹.",
           mandarin: "剛開始不太習慣，現在好多了。",
-          audio: ""
+          audio: "audio/2-1.mp3|13|16.5"
         },
         {
           cantonese: "公司忙唔忙呀？",
           pinyin: "Gung¹xi¹ mong⁴ m⁴ mong⁴ a³?",
           mandarin: "公司忙不忙？",
-          audio: ""
+          audio: "audio/2-1.mp3|16.5|19.5"
         },
         {
           cantonese: "呢排我哋忙啲。",
           pinyin: "Ni¹pai² ngo⁵déi⁶ mong⁴ di¹.",
           mandarin: "這一陣子還是相當忙。",
-          audio: ""
+          audio: "audio/2-1.mp3|19.5|21.5"
         },
         {
           cantonese: "越忙越要注意身體喎。",
           pinyin: "Yud⁶ mong⁴ yud⁶ yiu³ ju³yi³ sen¹tei² wo³.",
           mandarin: "越忙越要注意身體呀。",
-          audio: ""
+          audio: "audio/2-1.mp3|21.5|25"
         },
         {
           cantonese: "知嘞。係咧，你太太幾好嗎？",
           pinyin: "Ji¹ lag³. Hei⁶ lé¹, néi⁵ tai³tai² géi² hou² ma³?",
           mandarin: "知道了。對了，你太太挺好的吧？",
-          audio: ""
+          audio: "audio/2-1.mp3|25|29"
         },
         {
           cantonese: "佢肥過以前啲，精神好好。",
           pinyin: "Kêu⁵ féi⁴ guo³ yi⁵qin⁴ di¹, jing¹sen⁴ hou² hou².",
           mandarin: "她比以前胖了點兒，精神不錯。",
-          audio: ""
+          audio: "audio/2-1.mp3|29|33"
         },
         {
           cantonese: "好耐冇見佢喇，幫我問候一聲吖。",
           pinyin: "Hou² noi⁶ mou⁵ gin³ kêu⁵ la³, bong¹ ngo⁵ men⁶heo⁶ yed¹ séng¹ a¹.",
           mandarin: "好久沒見她了，替我問個好。",
-          audio: ""
+          audio: "audio/2-1.mp3|33|377"
         }
       ],
 
@@ -1207,61 +1207,61 @@ window.TEXTBOOK_DATA = {
           cantonese: "喂，呢度係唔係 27074250 呀？",
           pinyin: "Wei², ni¹dou⁶ hei⁶ m⁴ hei⁶ yi⁶-ced¹-ling⁴-ced¹-séi³-yi⁶-ng⁵-ling⁴ a³?",
           mandarin: "喂，這裏是不是 27074250？",
-          audio: ""
+          audio: "audio/3-1.mp3|5.5|10.5"
         },
         {
           cantonese: "唔該你搵張先生聽電話。",
           pinyin: "M⁴goi¹ néi⁵ wen² Zêng¹ xin¹sang¹ téng¹ din⁶wa².",
           mandarin: "勞駕請找張先生聽電話。",
-          audio: ""
+          audio: "audio/3-1.mp3|10.5|14.5"
         },
         {
           cantonese: "佢啱啱行開咗。",
           pinyin: "Kêu⁵ ngam¹ngam¹ hang⁴hoi¹zo².",
           mandarin: "他剛出去了。",
-          audio: ""
+          audio: "audio/3-1.mp3|14.5|17.5"
         },
         {
           cantonese: "等一陣你再打嚟啦。",
           pinyin: "Deng² yed¹zen⁶ néi⁵ zoi³ da²lei⁴ la¹.",
           mandarin: "待一會兒你再打來吧。",
-          audio: ""
+          audio: "audio/3-1.mp3|17.5|20.5"
         },
         {
           cantonese: "一係你留低個口信畀佢吖。",
           pinyin: "Yed¹hei⁶ néi⁵ leo⁴dei¹ go³ heo²sên³ béi² kêu⁵ a¹.",
           mandarin: "要麼，你留個口信給他吧。",
-          audio: ""
+          audio: "audio/3-1.mp3|20.5|24"
         },
         {
           cantonese: "你嘅電話係幾多號呀？",
           pinyin: "Néi⁵ gé³ din⁶wa² hei⁶ géi²do¹ hou⁶ a³?",
           mandarin: "你的電話是幾號？",
-          audio: ""
+          audio: "audio/3-1.mp3|24|28"
         },
         {
           cantonese: "等佢返嚟，我叫佢畀電話你啦。",
           pinyin: "Deng² kêu⁵ fan¹lei⁴, ngo⁵ giu³ kêu⁵ béi² din⁶wa² néi⁵ la¹.",
           mandarin: "等他回來，我叫他給你回電話。",
-          audio: ""
+          audio: "audio/3-1.mp3|28|32"
         },
         {
           cantonese: "對唔住，我哋呢度冇姓張嘅噃。",
           pinyin: "Dêu³m⁴ju⁶, ngo⁵déi⁶ ni¹dou⁶ mou⁵ xing³ Zêng¹ gé³ bo³.",
           mandarin: "對不起，我們這裏沒有姓張的。",
-          audio: ""
+          audio: "audio/3-1.mp3|32|37"
         },
         {
           cantonese: "你打錯電話喇。",
           pinyin: "Néi⁵ da²co³ din⁶wa² la³.",
           mandarin: "你撥錯號了。",
-          audio: ""
+          audio: "audio/3-1.mp3|37|40"
         },
         {
           cantonese: "唔好意思，打攪晒。",
           pinyin: "M⁴ hou² yi³xi³, da²gao²sai³.",
           mandarin: "真抱歉，打擾了。",
-          audio: ""
+          audio: "audio/3-1.mp3|40|43"
         }
       ],
 
